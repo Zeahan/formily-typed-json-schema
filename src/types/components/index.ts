@@ -87,7 +87,35 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
     nameInFormilySchema: 'FormCollapse.CollapsePanel',
   },
   {
-    name: 'FormItem',
+    name: 'FormGrid',
+  },
+  {
+    name: 'FormGridGridColumn',
+    nameInFormilySchema: 'FormGrid.GridColumn',
+  },
+  {
+    name: 'FormItemBaseItem',
+    nameInFormilySchema: 'FormItem.BaseItem',
+  },
+  {
+    name: 'FormLayout',
+  },
+  {
+    name: 'FormStep',
+  },
+  {
+    name: 'FormStepStepPane',
+    nameInFormilySchema: 'FormStep.StepPane',
+  },
+  {
+    name: 'Input',
+  },
+  {
+    name: 'InputTextArea',
+    nameInFormilySchema: 'Input.TextArea',
+  },
+  {
+    name: 'NumberPicker',
   },
   {
     name: 'Select',
