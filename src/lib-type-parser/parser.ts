@@ -287,6 +287,10 @@ export function parse (path: string, name: string, outputPath: string) {
 
   const target = targetInterface || targetType;
 
+  if (!target) {
+    throw new Error(`type or interface "${name}" not found`);
+  }
+
   const objectFormatter = new ObjectPropFormatter(project);
   // 获取目标类型的内联版本
   const inlinedTypeString = target ? inlineType(objectFormatter, target.getType()) : '';

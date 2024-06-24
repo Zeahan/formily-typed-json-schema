@@ -48,13 +48,24 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
     name: 'Cascader',
   },
   {
+    name: 'Checkbox',
+  },
+  {
+    name: 'CheckboxGroup',
+    nameInFormilySchema: 'Checkbox.Group',
+  },
+  {
+    name: 'DatePicker',
+  },
+  {
+    name: 'DatePickerRangePicker',
+    nameInFormilySchema: 'DatePicker.RangePicker',
+  },
+  {
     name: 'FormItem',
   },
   {
     name: 'Select',
-  },
-  {
-    name: 'Checkbox',
   },
 ]
 
