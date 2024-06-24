@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES5",
+    "module": "CommonJS",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "baseUrl": "./",
+    "paths":{
+      "@/*": ["src/*"]
+    },
+    "include": [
+      "src/**/*.ts",
+      "src/**/*.d.ts",
+      "node_modules/@types/react/**/*.ts",
+      "node_modules/@types/react-dom/**/*.ts",
+      "node_modules/react/**/*.ts",
+      "node_modules/@formily/**/*.ts",
+      "node_modules/@types/react/**/*.d.ts",
+      "node_modules/@types/react-dom/**/*.d.ts",
+      "node_modules/react/**/*.d.ts",
+      "node_modules/@formily/**/*.d.ts"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "formily-type-schemas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "npm run generate:css-type-schema && npm run generate:type-schema && npm run generate:json-schema",
+    "generate:type-schema": "ts-node ./src/lib-type-parser/handle-components.ts",
+    "generate:json-schema": "ts-node ./src/json-generator/index.ts",
+    "generate:css-type-schema": "ts-node ./src/lib-type-parser/handle-css-properties.ts"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@formily/antd": "^2.3.1",
+    "@formily/core": "^2.3.1",
+    "@formily/react": "^2.3.1",
+    "antd": "^5.18.1",
+    "moment": "^2.30.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.2",
+    "prettier": "^3.3.2",
+    "ts-json-schema-generator": "^2.0.1",
+    "ts-morph": "^22.0.0",
+    "ts-node": "^10.9.2"
+  }
+}
