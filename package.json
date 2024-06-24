@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "build": "npm run generate:css-type-schema && npm run generate:type-schema && npm run generate:json-schema",
+    "generate:added-type-schema": "ts-node ./src/lib-type-parser/handle-added-components.ts",
     "generate:type-schema": "ts-node ./src/lib-type-parser/handle-components.ts",
     "generate:json-schema": "ts-node ./src/json-generator/index.ts",
     "generate:css-type-schema": "ts-node ./src/lib-type-parser/handle-css-properties.ts"
