@@ -1,3 +1,4 @@
+// @ts-ignore
 type OptionType = {
   disabled?: boolean | undefined;
   disableCheckbox?: boolean | undefined;

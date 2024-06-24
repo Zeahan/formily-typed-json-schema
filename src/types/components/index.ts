@@ -139,6 +139,23 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
   },
   {
     name: 'Switch'
+  },
+  {
+    name: 'TimePicker'
+  },
+  {
+    name: 'TimePickerRangePicker',
+    nameInFormilySchema: 'TimePicker.RangePicker',
+  },
+  {
+    name: 'TreeSelect',
+  },
+  {
+    name: 'Upload'
+  },
+  {
+    name: 'UploadDragger',
+    nameInFormilySchema: 'Upload.Dragger',
   }
 ]
 
