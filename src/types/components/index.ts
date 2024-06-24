@@ -94,6 +94,10 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
     nameInFormilySchema: 'FormGrid.GridColumn',
   },
   {
+    name: 'FormItem',
+    nameInFormilySchema: 'FormItem',
+  },
+  {
     name: 'FormItemBaseItem',
     nameInFormilySchema: 'FormItem.BaseItem',
   },
@@ -156,6 +160,42 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
   {
     name: 'UploadDragger',
     nameInFormilySchema: 'Upload.Dragger',
+  },
+  {
+    name: 'Input',
+    nameInFormilySchema: 'PreviewText.Input'
+  },
+  {
+    name: 'Select',
+    nameInFormilySchema: 'PreviewText.Select'
+  },
+  {
+    name: 'TreeSelect',
+    nameInFormilySchema: 'PreviewText.TreeSelect'
+  },
+  {
+    name: 'Cascader',
+    nameInFormilySchema: 'PreviewText.Cascader'
+  },
+  {
+    name: 'DatePicker',
+    nameInFormilySchema: 'PreviewText.DatePicker'
+  },
+  {
+    name: 'DatePickerRangePicker',
+    nameInFormilySchema: 'PreviewText.DateRangePicker'
+  },
+  {
+    name: 'TimePicker',
+    nameInFormilySchema: 'PreviewText.TimePicker'
+  },
+  {
+    name: 'TimePickerRangePicker',
+    nameInFormilySchema: 'PreviewText.TimeRangePicker'
+  },
+  {
+    name: 'NumberPicker',
+    nameInFormilySchema: 'PreviewText.NumberPicker'
   }
 ]
 
