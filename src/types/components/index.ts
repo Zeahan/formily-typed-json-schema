@@ -62,6 +62,31 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
     nameInFormilySchema: 'DatePicker.RangePicker',
   },
   {
+    name: 'Editable',
+  },
+  {
+    name: 'EditablePopover',
+    nameInFormilySchema: 'Editable.Popover',
+  },
+  {
+    name: 'FormButtonGroup'
+  },
+  {
+    name: 'FormButtonGroupSticky',
+    nameInFormilySchema: 'FormButtonGroup.Sticky',
+  },
+  {
+    name: 'FormButtonGroupFormItem',
+    nameInFormilySchema: 'FormButtonGroup.FormItem',
+  },
+  {
+    name: 'FormCollapse',
+  },
+  {
+    name: 'FormCollapseCollapsePanel',
+    nameInFormilySchema: 'FormCollapse.CollapsePanel',
+  },
+  {
     name: 'FormItem',
   },
   {
