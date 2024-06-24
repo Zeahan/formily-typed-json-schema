@@ -118,8 +118,28 @@ const components: { name: string, url?: string, nameInFormilySchema?: string }[]
     name: 'NumberPicker',
   },
   {
+    name: 'Radio',
+  },
+  {
+    name: 'RadioGroup',
+    nameInFormilySchema: 'Radio.Group'
+  },
+  {
     name: 'Select',
   },
+  {
+    name: 'SelectTable',
+  },
+  {
+    name: 'SelectTableColumn',
+    nameInFormilySchema: 'SelectTable.Column',
+  },
+  {
+    name: 'Space'
+  },
+  {
+    name: 'Switch'
+  }
 ]
 
 export default components.map(({ name, url, nameInFormilySchema }) => {
