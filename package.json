@@ -1,11 +1,12 @@
 {
   "name": "@test/formily-type-json-schema",
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "description": "",
   "files": [
     "cjs",
     "esm",
-    "json-schema"
+    "json-schema",
+    "README.md"
   ],
   "main": "cjs",
   "module": "esm",
