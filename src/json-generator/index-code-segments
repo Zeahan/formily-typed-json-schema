@@ -1,0 +1,26 @@
+type Schema = { [key: string | number]: any }
+
+interface SchemaConfig {
+  uri: string;
+  schema: Schema;
+}
+
+function replaceRefs(schema: Schema, prefix: string): Schema {
+  function traverse(obj: { [key: string | number]: any }) {
+    if (Array.isArray(obj)) {
+      obj.forEach((item, index) => {
+        obj[index] = traverse(item);
+      });
+    } else if (obj !== null && typeof obj === 'object') {
+      for (const key in obj) {
+        if (key === '$ref' && typeof obj[key] === 'string' && obj[key].startsWith('./')) {
+          obj[key] = prefix + obj[key].split('/').pop();
+        } else {
+          obj[key] = traverse(obj[key]);
+        }
+      }
+    }
+    return obj;
+  }
+  return traverse(schema);
+}

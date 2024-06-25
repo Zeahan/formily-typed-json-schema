@@ -13,13 +13,16 @@ import { CssPlaceHolderFormatter } from './css-placeholder-formatter';
 import path from 'node:path';
 import components from '../types/components';
 import {JSONSchema7} from 'json-schema';
+import generateIndex from './generate-index';
 
 interface Schema extends JSONSchema7 {
   markdownDescription?: string;
 }
 
+const schemaOutDir = path.resolve('json-schema');
+
 function generate(srcType: string, srcPath: string, options: Partial<CompletedConfig> = {}) {
-  console.log(`[JSON] ${srcPath}`);
+  console.log(`[Generate JSON-Schema] ${srcType}`);
 
   const config: CompletedConfig = {
     ...DEFAULT_CONFIG,
@@ -41,7 +44,7 @@ function generate(srcType: string, srcPath: string, options: Partial<CompletedCo
   const generator = new SchemaGenerator(program, parser, formatter, config);
   const schema = generator.createSchema(config.type);
   const schemaString = JSON.stringify(schema, null, 2);
-  console.log(`[JSON] ${srcPath}, done`);
+  console.log(`[Generate JSON-Schema] ✔️ ${srcType}, done.`);
   return { schema, schemaString };
 }
 
@@ -52,7 +55,7 @@ function handleCss() {
     require.resolve("../schema-types/css-properties.schema.d.ts"),
     { topRef: false }
   )
-  const outputPath = path.resolve('lib/components/css-properties.json');
+  const outputPath = path.join(schemaOutDir, 'components', 'css-properties.json');
   fs.writeFileSync(outputPath, schemaString);
   return schema
 }
@@ -61,7 +64,7 @@ function handleComponents() {
   const refDeclarations: Schema[] = [];
 
   components.forEach(component => {
-    const { name, nameInFormilySchema, schemaTypePath, jsonSchemaPath, kebabName, url } = component;
+    const { name, nameInFormilySchema, schemaTypePath, kebabName, url } = component;
     const { schema } = generate(
       `${name}Props`,
       schemaTypePath,
@@ -121,7 +124,7 @@ function handleComponents() {
         }
       }
     }
-    fs.writeFileSync(jsonSchemaPath, JSON.stringify(schemaInFile, null, 2));
+    fs.writeFileSync(path.join(schemaOutDir, 'components', `${kebabName}.json`), JSON.stringify(schemaInFile, null, 2));
   });
 
   return { refDeclarations };
@@ -146,10 +149,24 @@ function handleISchema(cssSchema: Schema, componentSchemas: { refDeclarations: S
       }
     }
   }
-  fs.writeFileSync(path.resolve('lib/i-schema.pure.json'), schemaString);
-  fs.writeFileSync(path.resolve('lib/i-schema.json'), JSON.stringify(refSchema, null, 2));
+  fs.writeFileSync(
+    path.join(schemaOutDir, 'i-schema.pure.json'),
+    schemaString
+  );
+  fs.writeFileSync(
+    path.join(schemaOutDir, 'i-schema.json'),
+    JSON.stringify(refSchema, null, 2)
+  );
 }
+
+if (fs.existsSync(schemaOutDir)) {
+  fs.rmSync(schemaOutDir, { recursive: true, force: true });
+}
+
+fs.mkdirSync(schemaOutDir);
+fs.mkdirSync(path.join(schemaOutDir, 'components'))
 
 const cssSchema = handleCss();
 const componentSchemas = handleComponents();
 handleISchema(cssSchema, componentSchemas);
+generateIndex()

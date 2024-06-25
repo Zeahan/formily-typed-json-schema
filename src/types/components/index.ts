@@ -208,6 +208,5 @@ export default components.map(({ name, url, nameInFormilySchema }) => {
     nameInFormilySchema: nameInFormilySchema || name,
     path: require.resolve(`./${kebabName}.d.ts`),
     schemaTypePath: path.resolve(`src/schema-types/components/${kebabName}.schema.d.ts`),
-    jsonSchemaPath: path.resolve(`lib/components/${kebabName}.json`),
   }
 })
