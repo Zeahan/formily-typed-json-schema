@@ -1,7 +1,7 @@
 interface ArrayTableColumnProps {
   dataIndex?: string | string[];
 
-  children?: null;
+  children?: ArrayTableColumnProps[];
 
   title?:
     | null
