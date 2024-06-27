@@ -1,6 +1,6 @@
 {
   "name": "@test/formily-type-json-schema",
-  "version": "1.0.0-alpha.3",
+  "version": "1.0.0-alpha.3.1",
   "description": "",
   "files": [
     "cjs",
@@ -11,6 +11,11 @@
   "main": "cjs",
   "module": "esm",
   "jsnext:main": "esm",
+  "unpkg": "./json-schema/bundle.json",
+  "exports": {
+    "./json": "./json-schema",
+    "./bundle": "./json-schema/bundle.json"
+  },
   "scripts": {
     "build": "npm run generate:css-type-schema && npm run generate:type-schema && npm run generate:json-schema",
     "generate:added-type-schema": "ts-node ./src/lib-type-parser/handle-added-components.ts",
@@ -38,6 +43,7 @@
     "react": "^17.0.0",
     "ts-json-schema-generator": "^2.0.1",
     "ts-morph": "^22.0.0",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "@apidevtools/json-schema-ref-parser": "^11.6.4"
   }
 }

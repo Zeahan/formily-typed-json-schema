@@ -1,9 +1,10 @@
 import fs from 'fs';
 import path from 'node:path';
-import * as prettier from "prettier";
+import $RefParser from '@apidevtools/json-schema-ref-parser';
 import * as babel from '@babel/core';
 import * as ts from 'typescript';
 import {ModuleKind, ScriptTarget} from 'ts-morph';
+import {JSONSchema7} from 'json-schema';
 
 const URI_PREFIX = 'http://formily-type-schema/';
 
@@ -136,9 +137,35 @@ function generateIndex(tsCode: string) {
       console.log(ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n'));
     }
   });
+}
 
-  const exitCode = emitResult.emitSkipped ? 1 : 0;
-  process.exit(exitCode);
+const generateBundle = () => {
+  if (fs.existsSync(path.join(schemaPath, 'i-schema.json'))) {
+    $RefParser.bundle(path.join(schemaPath, 'i-schema.json'))
+      .then(bundledSchema => {
+        // 递归函数来更新所有 $ref 指针
+        function updateRefs(obj: any, basePath: string): void {
+          if (typeof obj === 'object' && obj !== null) {
+            for (const key in obj) {
+              if (key === '$ref' && typeof obj[key] === 'string') {
+                // 更新 $ref 指针
+                if (obj[key].startsWith('#/')) {
+                  obj[key] = basePath + obj[key].substring(1);
+                }
+              } else {
+                // 递归处理嵌套对象
+                updateRefs(obj[key], basePath);
+              }
+            }
+          }
+        }
+        if (bundledSchema.definitions && (bundledSchema.definitions.ISchema as JSONSchema7).allOf?.[1]) {
+          updateRefs((bundledSchema.definitions.ISchema as JSONSchema7).allOf?.[1], '#/definitions/ISchema');
+        }
+        fs.writeFileSync(path.join(schemaPath, 'bundle.json'), JSON.stringify(bundledSchema, null, 2));
+      })
+      .catch(e => console.error(e));
+  }
 }
 
 
@@ -154,8 +181,8 @@ const run = () => {
   fs.cpSync(schemaPath, path.join(esmPath, 'json-schema'), { recursive: true });
 
   fs.mkdirSync(cjsPath);
-  fs.cpSync(schemaPath, path.join(cjsPath, 'json-schema'), { recursive: true })
-
+  fs.cpSync(schemaPath, path.join(cjsPath, 'json-schema'), { recursive: true });
+  generateBundle();
   generateIndex(generateCode());
 }
 
