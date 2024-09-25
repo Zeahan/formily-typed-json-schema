@@ -1,6 +1,6 @@
 {
   "name": "@test/formily-type-json-schema",
-  "version": "1.0.0-alpha.3.1",
+  "version": "1.0.0-alpha.3.2",
   "description": "",
   "files": [
     "cjs",
@@ -13,6 +13,7 @@
   "jsnext:main": "esm",
   "unpkg": "./json-schema/bundle.json",
   "exports": {
+    ".": "./cjs/index.js",
     "./json": "./json-schema",
     "./bundle": "./json-schema/bundle.json"
   },
