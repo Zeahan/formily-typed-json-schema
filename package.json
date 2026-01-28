@@ -1,6 +1,6 @@
 {
-  "name": "@test/formily-type-json-schema",
-  "version": "1.0.0-alpha.3.2",
+  "name": "typed-formily-json-schema",
+  "version": "1.0.0",
   "description": "",
   "files": [
     "cjs",
@@ -17,8 +17,12 @@
     "./json": "./json-schema",
     "./bundle": "./json-schema/bundle.json"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zeahan/typed-formily-json-schema.git"
+  },
   "scripts": {
-    "build": "npm run generate:css-type-schema && npm run generate:type-schema && npm run generate:json-schema",
+    "build": "npm run generate:json-schema",
     "generate:added-type-schema": "ts-node ./src/lib-type-parser/handle-added-components.ts",
     "generate:type-schema": "ts-node ./src/lib-type-parser/handle-components.ts",
     "generate:json-schema": "ts-node ./src/json-generator/index.ts",
