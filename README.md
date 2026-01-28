@@ -1,5 +1,7 @@
 # Typed Formily JSON-Schema
 
+[![NPM](https://nodei.co/npm/typed-formily-json-schema.svg)](https://www.npmjs.com/package/typed-formily-json-schema)
+
 **在WEB端的Monaco JSON编辑器中编写Formily JSON-Schema配置，获得TypeScript般丝滑的类型提示体验**
 
 <img src="assets/demo.gif" width="500" />
